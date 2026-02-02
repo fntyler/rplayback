@@ -49,9 +49,10 @@ fn main() {
 
     //let title = String::from("Marty Supreme");
     //let uid = 3200100;
+    let title = cli.title;
     let watched = true;
     let uid = Uid::generate();
-    let movie = Movie::build(cli.title, uid, watched);
+    let movie = Movie::build(title, uid, watched);
     println!(
         "title: {} uid: {:?} watched: {}",
         movie.title,
