@@ -30,13 +30,15 @@ impl Uid {
 struct Movie {
     title: String,
     uid: Uid,
+    watched: bool,
 }
 
 impl Movie {
-    fn build(title: String, uid: Uid) -> Movie {
+    fn build(title: String, uid: Uid, watched: bool) -> Movie {
         Movie {
             title,
             uid,
+            watched,
         }
     }
 }
@@ -47,9 +49,15 @@ fn main() {
 
     //let title = String::from("Marty Supreme");
     //let uid = 3200100;
+    let watched = true;
     let uid = Uid::generate();
-    let movie = Movie::build(cli.title, uid);
-    println!("title: {} uid: {:?}", movie.title, movie.uid.number)
+    let movie = Movie::build(cli.title, uid, watched);
+    println!(
+        "title: {} uid: {:?} watched: {}",
+        movie.title,
+        movie.uid.number,
+        movie.watched
+    )
 
     // read from json
     
