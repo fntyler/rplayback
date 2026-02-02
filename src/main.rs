@@ -1,23 +1,17 @@
 //use std::io;
 //use std::path::PathBuf;
 
-//use clap::Parser;
+use clap::Parser;
 use rand::Rng;
 
-//#[derive(Parser)]
-//#[command(name = "app")]
-//#[command(version = "1.0")]
-//#[command(about = "this is an app", long_about = None)]
-
 #[derive(Debug)]
+#[derive(Parser)]
+#[command(version, about, long_about = None)]
 
-//struct Cli {
-//    #[arg(long)]
-//    two: String,
-//    #[arg(long)]
-//    one: String,
-//}
-
+struct Cli {
+    #[arg(short, long)]
+    title: String,
+}
 
 struct Uid {
     number: u64
@@ -49,11 +43,12 @@ impl Movie {
 
 fn main() {
     // read from stdin
+    let cli = Cli::parse();
 
-    let title = String::from("Marty Supreme");
+    //let title = String::from("Marty Supreme");
     //let uid = 3200100;
     let uid = Uid::generate();
-    let movie = Movie::build(title, uid);
+    let movie = Movie::build(cli.title, uid);
     println!("title: {} uid: {:?}", movie.title, movie.uid.number)
 
     // read from json
