@@ -1,5 +1,6 @@
 use clap::Parser;
 use rand::Rng;
+use chrono::{DateTime, Utc};
 
 #[derive(Debug)]
 #[derive(Parser)]
@@ -8,6 +9,8 @@ use rand::Rng;
 struct Cli {
     #[arg(short, long)]
     title: String,
+    #[arg(short, long)]
+    watched: bool,
 }
 
 struct Uid {
@@ -27,25 +30,34 @@ struct Movie {
     title: String,
     uid: Uid,
     watched: bool,
+    datetime: String,
 }
 
 impl Movie {
-    fn build(title: String, uid: Uid, watched: bool) -> Movie {
+    fn build(title: String, uid: Uid, watched: bool, datetime: String) -> Movie {
         Movie {
             title,
             uid,
             watched,
+            datetime,
         }
     }
 }
 
 fn print_output(movie: Movie) {
     println!(
-        "title: {} uid: {:?} watched: {}",
+        "title: {} uid: {:?} watched: {}, datetime: {}",
         movie.title,
         movie.uid.number,
-        movie.watched
+        movie.watched,
+        movie.datetime,
     );
+}
+
+fn calculate_datetime() -> String {
+    let now: DateTime<Utc> = Utc::now();
+    let datetime: String = now.format("%Y-%m-%dT%H:%M:%S%z").to_string();
+    datetime
 }
 
 
@@ -54,9 +66,12 @@ fn main() {
     let cli = Cli::parse();
 
     let title = cli.title;
-    let watched = true;
+    //let watched = true;
+    let watched = cli.watched;
     let uid = Uid::generate();
-    let movie = Movie::build(title, uid, watched);
+    let datetime = calculate_datetime();
+    let movie = Movie::build(title, uid, watched, datetime);
+
     print_output(movie);
 
     // read from json
