@@ -26,15 +26,27 @@ impl Uid {
     }
 }
 
+struct Datetime {
+    rfc3339: String
+}
+
+impl Datetime {
+    fn calculate_utc() -> Datetime {
+        let now: DateTime<Utc> = Utc::now();
+        let datetime = now.format("%Y-%m-%dT%H:%M:%S%z").to_string();
+        Datetime { rfc3339: datetime }
+    }
+}
+
 struct Movie {
     title: String,
     uid: Uid,
     watched: bool,
-    datetime: String,
+    datetime: Datetime,
 }
 
 impl Movie {
-    fn build(title: String, uid: Uid, watched: bool, datetime: String) -> Movie {
+    fn build(title: String, uid: Uid, watched: bool, datetime: Datetime) -> Movie {
         Movie {
             title,
             uid,
@@ -46,18 +58,12 @@ impl Movie {
 
 fn print_output(movie: Movie) {
     println!(
-        "title: {} uid: {:?} watched: {}, datetime: {}",
+        "title: {} uid: {:?} watched: {}, datetime: {:?}",
         movie.title,
         movie.uid.number,
         movie.watched,
-        movie.datetime,
+        movie.datetime.rfc3339,
     );
-}
-
-fn calculate_datetime() -> String {
-    let now: DateTime<Utc> = Utc::now();
-    let datetime: String = now.format("%Y-%m-%dT%H:%M:%S%z").to_string();
-    datetime
 }
 
 
@@ -69,7 +75,7 @@ fn main() {
     //let watched = true;
     let watched = cli.watched;
     let uid = Uid::generate();
-    let datetime = calculate_datetime();
+    let datetime = Datetime::calculate_utc();
     let movie = Movie::build(title, uid, watched, datetime);
 
     print_output(movie);
