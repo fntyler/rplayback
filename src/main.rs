@@ -26,7 +26,6 @@ impl Uid {
     }
 }
 
-
 struct Movie {
     title: String,
     uid: Uid,
@@ -43,6 +42,16 @@ impl Movie {
     }
 }
 
+fn print_output(movie: Movie) {
+    println!(
+        "title: {} uid: {:?} watched: {}",
+        movie.title,
+        movie.uid.number,
+        movie.watched
+    );
+}
+
+
 fn main() {
     // read from stdin
     let cli = Cli::parse();
@@ -53,12 +62,7 @@ fn main() {
     let watched = true;
     let uid = Uid::generate();
     let movie = Movie::build(title, uid, watched);
-    println!(
-        "title: {} uid: {:?} watched: {}",
-        movie.title,
-        movie.uid.number,
-        movie.watched
-    )
+    print_output(movie);
 
     // read from json
     
