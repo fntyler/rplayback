@@ -56,8 +56,6 @@ fn main() {
     // read from stdin
     let cli = Cli::parse();
 
-    //let title = String::from("Marty Supreme");
-    //let uid = 3200100;
     let title = cli.title;
     let watched = true;
     let uid = Uid::generate();
