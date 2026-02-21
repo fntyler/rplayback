@@ -1,7 +1,6 @@
 use clap::Parser;
 use rand::Rng;
 use chrono::{DateTime, Utc};
-use std::env;
 use std::fs::File;
 use std::io::prelude::*;
 use serde::{Deserialize, Serialize};
@@ -85,21 +84,6 @@ fn write_json_to_file(movie: Movie) -> std::io::Result<()> {
 
 
 fn main() {
-    // read env vars
-    //let api_key = env::var("API_KEY");
-    let env_var = "API_KEY";
-
-    match env::var(env_var) {
-        Ok(_) => println!("{env_var} found"),
-        Err(e) => println!("Error: {}", e),
-    }
-
-    let api_key = env::var(env_var)
-        .ok()
-        .and_then(|api_key| api_key.parse::<String>().ok())
-        .unwrap();
-    println!("{:?}", api_key);
-
     // read from stdin
     let cli = Cli::parse();
 
