@@ -2,6 +2,10 @@ use clap::Parser;
 use rand::Rng;
 use chrono::{DateTime, Utc};
 use std::env;
+use std::fs::File;
+use std::io::prelude::*;
+use serde::{Deserialize, Serialize};
+use serde_json::Result;
 
 #[derive(Debug)]
 #[derive(Parser)]
@@ -14,6 +18,7 @@ struct Cli {
     watched: bool,
 }
 
+#[derive(Serialize, Deserialize)]
 struct Uid {
     number: u64
 }
@@ -27,6 +32,7 @@ impl Uid {
     }
 }
 
+#[derive(Serialize, Deserialize)]
 struct Datetime {
     rfc3339: String
 }
@@ -39,6 +45,7 @@ impl Datetime {
     }
 }
 
+#[derive(Serialize, Deserialize)]
 struct Movie {
     title: String,
     uid: Uid,
@@ -65,6 +72,15 @@ fn print_output(movie: Movie) {
         movie.watched,
         movie.datetime.rfc3339,
     );
+}
+
+fn write_json_to_file(movie: Movie) -> std::io::Result<()> {
+    let j = serde_json::to_string(&movie)?;
+    //println!("{}", j);
+    let mut file = File::create("movie.json")?;
+    file.write_all(j.as_bytes())?;
+    
+    Ok(())
 }
 
 
@@ -94,7 +110,8 @@ fn main() {
     let datetime = Datetime::calculate_utc();
     let movie = Movie::build(title, uid, watched, datetime);
 
-    print_output(movie);
+    //print_output(movie);
+    _ = write_json_to_file(movie);
 
     // read from json
     
