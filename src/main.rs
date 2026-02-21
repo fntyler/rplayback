@@ -6,16 +6,9 @@ use std::io::prelude::*;
 use serde::{Deserialize, Serialize};
 use serde_json::Result;
 
-#[derive(Debug)]
-#[derive(Parser)]
-#[command(version, about, long_about = None)]
+mod cli;
 
-struct Cli {
-    #[arg(short, long)]
-    title: String,
-    #[arg(short, long)]
-    watched: bool,
-}
+#[derive(Debug)]
 
 #[derive(Serialize, Deserialize)]
 struct Uid {
@@ -85,7 +78,7 @@ fn write_json_to_file(movie: Movie) -> std::io::Result<()> {
 
 fn main() {
     // read from stdin
-    let cli = Cli::parse();
+    let cli = cli::Args::parse();
 
     let title = cli.title;
     //let watched = true;
